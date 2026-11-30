@@ -24,10 +24,10 @@ function renderMenu(arr) {
         img.src = arr[i].img;
         img.alt = arr[i].name;
 
-        let h3 = document.createElement("h2");
+        let h3 = document.createElement("h3");
         h3.textContent = arr[i].name;
 
-        let price = document.createElement("h1");
+        let price = document.createElement("p");
         price.className = "price";
         price.textContent = `${arr[i].price}yen`;
 
@@ -40,10 +40,12 @@ function renderMenu(arr) {
             countText.textContent = count;
         });
 
+
         card.appendChild(img);
         card.appendChild(h3);
         card.appendChild(price);
         card.appendChild(btn);
+
 
         grid.appendChild(card);
 
@@ -53,6 +55,15 @@ function renderMenu(arr) {
 
 }
 renderMenu(menu);
+
+let clearBtn = document.querySelector("#clear-btn");
+
+clearBtn.addEventListener("click", function () {
+    total = 0;
+    count = 0;
+    totalText.textContent = 0;
+    countText.textContent = 0;
+});
 
 
 
