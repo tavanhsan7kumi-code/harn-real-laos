@@ -8,10 +8,12 @@ let menu = [
 ];
 
 let grid = document.querySelector("#menu-grid");
-let total = 0;
-let count = 0;
+let total = Number(localStorage.getItem("total")) || 0;
+let count = Number(localStorage.getItem("count")) || 0;
 let totalText = document.querySelector("#total");
 let countText = document.querySelector("#count");
+totalText.textContent = total;
+countText.textContent = count;
 
 function renderMenu(arr) {
     grid.innerHTML = "";
@@ -38,6 +40,8 @@ function renderMenu(arr) {
             count += 1;
             totalText.textContent = total;
             countText.textContent = count;
+            localStorage.setItem("total", total);
+            localStorage.setItem("count", count);
         });
 
 
@@ -59,6 +63,8 @@ renderMenu(menu);
 let clearBtn = document.querySelector("#clear-btn");
 
 clearBtn.addEventListener("click", function () {
+    localStorage.removeItem("total");
+    localStorage.removeItem("count");
     total = 0;
     count = 0;
     totalText.textContent = 0;
