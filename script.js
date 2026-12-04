@@ -15,6 +15,7 @@ let countText = document.querySelector("#count");
 totalText.textContent = total;
 countText.textContent = count;
 
+
 function renderMenu(arr) {
     grid.innerHTML = "";
 
@@ -70,6 +71,34 @@ clearBtn.addEventListener("click", function () {
     totalText.textContent = 0;
     countText.textContent = 0;
 });
+
+async function getWeather(){
+    let temp = document.querySelector("#shop-temp");
+    let recommend = document.querySelector("#recommend");
+
+    try {
+        let response = await fetch("https://api.open-meteo.com/v1/forecast?latitude=34.63&longitude=135.60&current=temperature_2m,wind_speed_10m&timezone=Asia/Tokyo");
+        if (!response.ok) {
+            throw new Error("มีข้อผิดพลาดในการดึงข้อมูลสภาพอากาศ");
+        }
+        let data = await response.json();
+        let temperature = data.current.temperature_2m;
+        temp.textContent = temperature + "°C";
+
+        let picks = menu.filter(function (dish) {
+            return temperature <= 12 ? dish.spicy === true : dish.spicy === false;
+        });
+        let names = picks.map(function (dish) {
+            return dish.name;
+        });
+        recommend.textContent = "สำหรับอากาศในวันนี้ขอแนะนำ: " + names.join(", ");
+    } catch (error) {
+        console.error("มีข้อผิดพลาดในการดึงข้อมูลสภาพอากาศ:", error);
+        recommend.textContent = "ยินดีต้อนรับสู่ Harn REAL LAOS";
+        temp.textContent = "-";
+    }
+}
+getWeather();
 
 
 
